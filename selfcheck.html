@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>民泊→旅館業 転用セルフチェック｜SunCopain</title>
+<style>
+  :root{
+    --navy:#122f52; --navy2:#1b4470; --ink:#1a2433; --muted:#5b6b82; --line:#d9e1ec;
+    --bg:#f4f6f9; --card:#ffffff; --accent:#0e7c6b; --red:#b42318; --red-bg:#fdf0ef;
+    --amber:#9a6a00; --amber-bg:#fff7e0; --green:#0e7c3e; --green-bg:#eaf7ef;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --navy:#8fb4e0; --navy2:#a9c6ec; --ink:#e8edf4; --muted:#9fb0c6; --line:#33445e;
+      --bg:#0d1522; --card:#16233a; --red-bg:#3a1d1a; --amber-bg:#3a2f14; --green-bg:#14301f; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7;font-size:16px}
+  button,[role="button"]{min-height:44px}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+  .brand{font-size:13px;letter-spacing:.08em;color:var(--muted);font-weight:700}
+  h1{font-size:clamp(24px,5.5vw,34px);line-height:1.35;margin:8px 0 10px;color:var(--navy)}
+  .lead{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;box-shadow:0 1px 3px rgba(18,47,82,.06)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--muted);background:var(--card)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+  .btn-primary{background:var(--navy);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-primary{background:#2f5b8f;color:#fff} }
+  .btn-ghost{background:transparent;color:var(--navy);border:1px solid var(--line)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .progress-wrap{margin:0 0 6px}
+  .progress-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:var(--navy2);width:0;transition:width .3s}
+  .sec-label{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.04em;margin:14px 0 2px}
+  .q-title{font-size:20px;font-weight:700;line-height:1.5;margin:0 0 10px}
+  .q-note{font-size:14px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 16px;line-height:1.65}
+  .flag.info{background:var(--bg);border:1px solid var(--line)}
+  .flag.info b{color:var(--navy)}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 14px;font-size:16px;cursor:pointer;color:var(--ink);line-height:1.55}
+  .opt:hover{border-color:var(--navy2)}
+  .opt.sel{border-color:var(--navy);background:color-mix(in srgb, var(--navy) 7%, var(--card))}
+  .opt .dot{flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);margin-top:3px;position:relative}
+  .opt.sel .dot{border-color:var(--navy)}
+  .opt.sel .dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--navy)}
+  .nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+  .grade{text-align:center;padding:8px 0 4px}
+  .grade-badge{display:inline-block;font-size:44px;font-weight:800;width:84px;height:84px;line-height:84px;border-radius:50%;color:#fff}
+  .gA{background:var(--green)} .gB{background:#d99a00} .gC{background:var(--red)}
+  .grade-msg{font-size:19px;font-weight:700;margin:12px 0 4px}
+  h2.sec{font-size:17px;margin:26px 0 10px;border-bottom:2px solid var(--line);padding-bottom:6px}
+  .flag{border-radius:10px;padding:12px 14px;margin:0 0 10px}
+  .flag.red{background:var(--red-bg);border:1px solid color-mix(in srgb,var(--red) 35%, transparent)}
+  .flag.amber{background:var(--amber-bg);border:1px solid color-mix(in srgb,var(--amber) 35%, transparent)}
+  .flag b{display:block;margin-bottom:2px}
+  .flag p{margin:0;font-size:14.5px}
+  ul.plain{margin:6px 0;padding-left:20px}
+  ul.plain li{margin:4px 0}
+  .note-box{background:var(--amber-bg);border:1px solid color-mix(in srgb,var(--amber) 35%, transparent);border-radius:10px;padding:12px 14px;margin:14px 0;font-size:14.5px}
+  .ok-box{background:var(--green-bg);border-radius:10px;padding:12px 14px;font-size:14.5px}
+  .disclaimer{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+  .contact{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .contact a{color:var(--navy);font-weight:700;word-break:break-all}
+  .hidden{display:none!important}
+  .small{font-size:13.5px;color:var(--muted)}
+  footer{margin-top:28px;font-size:12.5px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">SunCopain合同会社 ｜ 無料簡易診断</div>
+
+  <!-- Intro -->
+  <section id="intro">
+    <h1>民泊（住宅宿泊事業）→ 旅館業<br>転用セルフチェック</h1>
+    <p class="lead">現在、住宅宿泊事業（民泊）で使っている建物を、旅館業法の許可（簡易宿所・旅館ホテルなど）へ転用できる可能性があるかを、基礎的な要件から簡易に確認するヒヤリングシートです。接道・用途地域・規模・構造基準・消防など、許可の可否に直結しやすい項目を「落ちる理由になりやすい順」に並べています。</p>
+    <div class="meta">
+      <span class="chip">全37問・選択式（東京都の場合は＋2問）</span>
+      <span class="chip">所要時間の目安：約5分</span>
+      <span class="chip">回答は保存されません</span>
+    </div>
+    <div class="card">
+      <p style="margin-top:0">わかる範囲でお答えください。「わからない」を選んでも先へ進めます。最後に、総合判定（A／B／C）と、引っかかった項目・理由の一覧を表示します。</p>
+      <button class="btn btn-primary" id="startBtn" style="width:100%">診断をはじめる</button>
+      <p class="small" style="margin-bottom:0">※ 本診断は簡易な目安です。詳しくは結果画面末尾のご案内をご確認ください。</p>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="progress-wrap">
+      <div class="progress-top"><span id="progText">質問 1 / 37</span><span id="progPct">0%</span></div>
+      <div class="bar"><i id="progBar"></i></div>
+    </div>
+    <div class="card">
+      <div class="sec-label" id="secLabel"></div>
+      <p class="q-title" id="qTitle"></p>
+      <p class="q-note hidden" id="qNote"></p>
+      <div class="opts" id="opts"></div>
+      <div class="nav-row">
+        <button class="btn btn-ghost" id="backBtn">← 戻る</button>
+        <button class="btn btn-primary" id="nextBtn" disabled>次へ →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <h1 style="font-size:26px">診断結果</h1>
+    <div class="card">
+      <div class="grade">
+        <span class="grade-badge" id="gradeBadge">B</span>
+        <p class="grade-msg" id="gradeMsg"></p>
+        <p class="small" id="gradeSub" style="margin:0"></p>
+      </div>
+      <div id="unknownAlert"></div>
+      <div id="flagsArea"></div>
+      <div id="infoArea"></div>
+      <h2 class="sec">わからない項目の一覧</h2>
+      <div id="unknownList"></div>
+    </div>
+
+    <div class="contact">
+      <b>個別のご相談について</b>
+      <p style="margin:6px 0">物件の所在地や図面がわかれば、より具体的な見立てが可能です。転用の進め方でお困りの際は、SunCopain合同会社までご相談ください。</p>
+      <p style="margin:0">SunCopain合同会社<br>メール：<a href="mailto:info@suncopain.com">info@suncopain.com</a></p>
+    </div>
+
+    <p class="disclaimer">本診断は簡易な目安であり、許可の可否を保証するものではありません。最終判断は所管の保健所・建築担当・消防署との協議によります。</p>
+
+    <div style="margin-top:18px;text-align:center">
+      <button class="btn btn-ghost" id="restartBtn">最初からやり直す</button>
+    </div>
+  </section>
+
+  <footer>SunCopain合同会社</footer>
+</div>
+
+<script>
+var SECTIONS = [
+  "第0部　基本情報",
+  "第1部　立地・接道",
+  "第2部　規模と用途変更",
+  "第3部　旅館業法の構造基準",
+  "第4部　消防",
+  "第5部　設備・衛生",
+  "第6部　権利関係と運営体制"
+];
+var QUESTIONS = [
+  {id:"1", sec:0, text:"所在地はどちらですか？", opts:["東京都23区","東京都その他","その他"]},
+  {id:"2", sec:0, text:"建物の形態はどれですか？", opts:["戸建て","共同住宅の一室または複数室","長屋","その他"]},
+  {id:"3", sec:0, text:"建物の構造はどれですか？", opts:["木造","鉄骨造","鉄筋コンクリート造","わからない"]},
+  {id:"4", sec:0, text:"建物は何階建てですか？", opts:["1階建て","2階建て","3階建て","4階建て以上"]},
+  {id:"5", sec:0, text:"延べ床面積はどのくらいですか？", opts:["100㎡未満","100〜200㎡","200㎡超","わからない"]},
+  {id:"6", sec:0, text:"確認済証・検査済証はありますか？", opts:["両方ある","確認済証のみ","ない・わからない"], note:"検査済証がない場合でも、役所の台帳記載事項証明書で交付の有無を確認できます。"},
+  {id:"7", sec:1, text:"前面道路の幅は4m以上ありますか？", opts:["4m以上","4m未満","わからない"]},
+  {id:"8", sec:1, text:"敷地が道路に接している長さ（接道長さ）は2m以上ありますか？", opts:["2m以上","2m未満","わからない"]},
+  {id:"8b", sec:1, tokyoOnly:true, text:"東京都の場合、敷地が道路に接している長さは、旅館業に使う部分の床面積が500㎡以下でも4m以上必要です（500㎡超〜1000㎡は6m、1000㎡超〜2000㎡は8m、2000㎡超は10m）。この基準を満たしますか？", opts:["満たす","満たさない","わからない"]},
+  {id:"9", sec:1, text:"前面道路の種類はどれですか？", opts:["公道","私道（位置指定道路など）","2項道路（みなし道路）","わからない"]},
+  {id:"9b", sec:1, tokyoOnly:true, text:"細い通路部分（路地状部分）だけで道路に接する、いわゆる旗竿地ですか？", opts:["はい","いいえ","わからない"]},
+  {id:"10", sec:1, text:"用途地域はどれですか？", opts:["第一種住居","第二種住居","近隣商業・商業","準工業","住居専用系","工業・工業専用","わからない"]},
+  {id:"11", sec:1, text:"近くに学校・児童福祉施設等はありますか？", opts:["ない","ある","わからない"], note:"学校・児童福祉施設等の周囲概ね100mの区域は一律禁止ではありません。環境を悪化させるおそれがある場合に許可されないことがある、という規定です（旅館業法第3条）。"},
+  {id:"12", sec:2, text:"旅館業に使う部分の床面積はどのくらいですか？", opts:["200㎡以下","200㎡超","わからない"]},
+  {id:"13", sec:2, text:"増築・大規模改修の予定はありますか？", opts:["ない","ある","未定"]},
+  {id:"14", sec:2, text:"3階以上の階を客室にしますか？", opts:["しない","する","未定"], note:"3階以上を宿泊用に使う場合、原則として耐火建築物等が必要です。ただし階数が3で延べ面積200㎡未満の場合は、警報設備などの条件を満たせば緩和される場合があります。"},
+  {id:"14b", sec:2, text:"客室がある階のうち、避難階（地上への出口がある階）以外の階で、客室の床面積の合計が100㎡を超える階はありますか？", opts:["ある","ない","わからない"]},
+  {id:"15", sec:3, text:"想定する営業形態はどれですか？", opts:["簡易宿所型","旅館・ホテル型","未定"]},
+  {id:"15b", sec:3, text:"宿泊の形態はどれですか？", opts:["一組だけの貸切","個室のみ（複数組）","相部屋（ドミトリー）","混在・未定"]},
+  {id:"16", sec:3, text:"客室部分の床面積の合計はどのくらいですか？", opts:["33㎡以上","33㎡未満","わからない"]},
+  {id:"17", sec:3, text:"最大宿泊人数は何人ですか？", opts:["9人以下","10人以上"]},
+  {id:"18", sec:3, text:"玄関帳場（フロント）の設置や代替体制はどうですか？", opts:["設置できる","設置は難しいが概ね10分で駆けつけ可能な体制とカメラ等での本人確認ができる","どちらも難しい"], note:"概ね10分という目安は機械的に当てはめる基準ではなく、施設の状況により個別に判断されます。また自治体の条例で、施設内フロントの設置や職員の常駐が義務付けられる場合があります（国の考え方は2026年6月の厚生労働省FAQ改定で明示されています）。"},
+  {id:"19", sec:3, text:"入浴設備はどうですか？", opts:["施設内に浴室・シャワーがある","近隣に公衆浴場がある","どちらもない"]},
+  {id:"20", sec:3, text:"洗面・便所の数は足りていますか？", opts:["足りている","不足している","わからない"]},
+  {id:"21", sec:3, text:"客室の窓はどうですか？", opts:["各客室に開閉できる窓がある","一部の客室にない","わからない"]},
+  {id:"21b", sec:3, text:"二段ベッド（階層式寝台）を使いますか？使う場合、上下段の間隔はどれくらいですか？", opts:["使わない","使う・概ね1m以上ある","使う・1m未満","わからない"]},
+  {id:"22", sec:4, text:"自動火災報知設備は付いていますか？", opts:["付いている","付いていない","わからない"], note:"延べ面積300㎡未満の場合は、特定小規模施設用の自動火災報知設備（無線式・電池式）で対応できる場合があります。"},
+  {id:"23", sec:4, text:"誘導灯・消火器はありますか？", opts:["両方ある","一部のみ","ない・わからない"]},
+  {id:"24", sec:4, text:"収容人員（宿泊者＋従業者）は何人ですか？", opts:["29人以下","30人以上"], note:"収容人員の数え方：従業者の数＋宿泊室の分。洋式はベッドの数、和式は床面積を6㎡で割った数ですが、簡易宿所の和式は3㎡で割るため、人数が多くなりやすい点にご注意ください。なお非常警報設備は収容人員20人以上が目安です。"},
+  {id:"25", sec:4, text:"カーテン等は防炎物品ですか？", opts:["はい","いいえ","わからない"]},
+  {id:"26", sec:4, text:"消防署へ相談したことはありますか？", opts:["ある","ない"]},
+  {id:"26b", sec:4, text:"民泊（住宅宿泊事業）では、家主が同居し不在にならず、宿泊室の合計が50㎡以下だったため、一般住宅と同じ扱いでしたか？", opts:["はい（住宅扱いだった）","いいえ","わからない"]},
+  {id:"27", sec:5, text:"排水はどちらですか？", opts:["公共下水道","浄化槽","わからない"]},
+  {id:"28", sec:5, text:"給湯容量は足りていますか？", opts:["足りている","不足気味","わからない"]},
+  {id:"29", sec:6, text:"建物の権利関係はどうですか？", opts:["自己所有","賃貸（貸主の承諾あり）","賃貸（承諾はこれから）","わからない"]},
+  {id:"30", sec:6, text:"管理規約で宿泊事業は認められていますか？（共同住宅の場合。戸建て等は「対象外」）", opts:["認められている","禁止されている","わからない","対象外"]},
+  {id:"31", sec:6, text:"現在の民泊の届出状況はどうですか？", opts:["届出済みで営業中","届出済みだが休止中","これから届出予定"]},
+  {id:"32", sec:6, text:"転用を考える理由は年間180日上限ですか？", opts:["年間180日上限が理由","上限は関係ない"]},
+  {id:"33", sec:6, text:"運営体制はどうなりますか？", opts:["常駐できる","近隣から駆けつけのみ","管理業者に委託予定"]}
+];
+
+var answers = {}; // question id -> selected index
+var cur = 0; // index into QUESTIONS (master list)
+
+var introEl=document.getElementById('intro'), quizEl=document.getElementById('quiz'), resultEl=document.getElementById('result');
+var secLabel=document.getElementById('secLabel'), qTitle=document.getElementById('qTitle'), qNote=document.getElementById('qNote'), optsEl=document.getElementById('opts');
+var nextBtn=document.getElementById('nextBtn'), backBtn=document.getElementById('backBtn');
+
+function findQ(id){ for(var i=0;i<QUESTIONS.length;i++) if(QUESTIONS[i].id===String(id)) return QUESTIONS[i]; return null; }
+function ans(id){ var q=findQ(id); if(!q) return null; var idx=answers[q.id]; return (idx===undefined)? null : q.opts[idx]; }
+function isTokyo(){ var v=ans("1"); return v==="東京都23区" || v==="東京都その他"; }
+function isVisible(q){ return !q.tokyoOnly || isTokyo(); }
+function visibleList(){ return QUESTIONS.filter(isVisible); }
+function nextVisibleIdx(from){ for(var i=from+1;i<QUESTIONS.length;i++) if(isVisible(QUESTIONS[i])) return i; return -1; }
+function prevVisibleIdx(from){ for(var i=from-1;i>=0;i--) if(isVisible(QUESTIONS[i])) return i; return -1; }
+function ordinalOf(idx){ var c=0; for(var i=0;i<=idx;i++) if(isVisible(QUESTIONS[i])) c++; return c; }
+
+document.getElementById('startBtn').addEventListener('click', function(){
+  introEl.classList.add('hidden'); resultEl.classList.add('hidden'); quizEl.classList.remove('hidden');
+  cur=0; renderQ(); window.scrollTo(0,0);
+});
+backBtn.addEventListener('click', function(){ var p=prevVisibleIdx(cur); if(p>=0){ cur=p; renderQ(); window.scrollTo(0,0);} });
+nextBtn.addEventListener('click', function(){
+  if(answers[QUESTIONS[cur].id]===undefined) return;
+  var nx=nextVisibleIdx(cur);
+  if(nx>=0){ cur=nx; renderQ(); window.scrollTo(0,0); }
+  else { showResult(); }
+});
+document.getElementById('restartBtn').addEventListener('click', function(){
+  answers={}; cur=0; resultEl.classList.add('hidden'); introEl.classList.remove('hidden'); window.scrollTo(0,0);
+});
+
+function renderQ(){
+  if(!isVisible(QUESTIONS[cur])){ var nx=nextVisibleIdx(cur); if(nx>=0) cur=nx; }
+  var q = QUESTIONS[cur];
+  var total = visibleList().length;
+  var ord = ordinalOf(cur);
+  secLabel.textContent = SECTIONS[q.sec] + "　（Q" + q.id + "）";
+  qTitle.textContent = q.text;
+  if(q.note){ qNote.textContent = "※ " + q.note; qNote.classList.remove('hidden'); } else { qNote.textContent=""; qNote.classList.add('hidden'); }
+  document.getElementById('progText').textContent = "質問 " + ord + " / " + total;
+  var pct = Math.round((ord-1)/total*100);
+  document.getElementById('progPct').textContent = pct + "%";
+  document.getElementById('progBar').style.width = pct + "%";
+  nextBtn.textContent = (nextVisibleIdx(cur)===-1) ? "結果を見る →" : "次へ →";
+  backBtn.style.visibility = (prevVisibleIdx(cur)===-1) ? "hidden" : "visible";
+  optsEl.innerHTML = "";
+  q.opts.forEach(function(label, idx){
+    var b = document.createElement('button');
+    b.type="button"; b.className = "opt" + (answers[q.id]===idx ? " sel" : "");
+    b.innerHTML = '<span class="dot"></span><span></span>';
+    b.querySelectorAll('span')[1].textContent = label;
+    b.addEventListener('click', function(){
+      answers[q.id]=idx;
+      // If Q1 changed away from Tokyo, drop Tokyo-only answers
+      if(q.id==="1" && !isTokyo()){ delete answers["8b"]; delete answers["9b"]; }
+      var all = optsEl.querySelectorAll('.opt');
+      for(var i=0;i<all.length;i++) all[i].classList.remove('sel');
+      b.classList.add('sel');
+      nextBtn.disabled=false;
+      setTimeout(function(){ if(!nextBtn.disabled) nextBtn.click(); }, 280);
+    });
+    optsEl.appendChild(b);
+  });
+  nextBtn.disabled = (answers[q.id]===undefined);
+}
+
+function isUnknown(id){ var v=ans(id); return v!==null && v.indexOf("わからない")!==-1; }
+
+function esc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+function showResult(){
+  quizEl.classList.add('hidden'); resultEl.classList.remove('hidden'); window.scrollTo(0,0);
+  var reds=[], yellows=[];
+
+  // --- Red ---
+  var q10=ans(10);
+  if(q10==="住居専用系" || q10==="工業・工業専用")
+    reds.push({q:"Q10 用途地域", reason:"ホテル・旅館は住居専用系・工業系の用途地域では原則として営業できません（建築基準法別表第二）。"});
+  if(ans(7)==="4m未満" && ans(9)!=="2項道路（みなし道路）")
+    reds.push({q:"Q7・Q9 接道（前面道路の幅）", reason:"建物は幅員4m以上の道路に接することが原則で、4m未満の場合は道路の種類によって扱いが変わります。現状のままでは接道要件を満たさない可能性があります。"});
+  if(ans(8)==="2m未満")
+    reds.push({q:"Q8 接道長さ", reason:"敷地は道路に2m以上接する必要があります（建築基準法第43条）。2m未満では原則として建て替え・用途変更ができません。"});
+  if(isTokyo() && ans("8b")==="満たさない")
+    reds.push({q:"Q8b 東京都の接道長さ（上乗せ基準）", reason:"東京都建築安全条例第10条の3による上乗せ基準です。旅館業に使う部分の床面積が500㎡以下でも接道4m以上が必要で、規模に応じて6m・8m・10mへと広がります。この基準を満たさない場合、そのままでは許可は困難です。"});
+  if(isTokyo() && ans("9b")==="はい")
+    reds.push({q:"Q9b 旗竿地（路地状敷地）", reason:"東京都では路地状敷地にホテル・旅館・簡易宿所は原則として建てられません（東京都建築安全条例第10条）。例外認定は個別確認が必要です。"});
+  if(ans(16)==="33㎡未満" && ans(17)==="10人以上")
+    reds.push({q:"Q16・Q17 客室面積と定員", reason:"簡易宿所の客室延床面積は原則33㎡以上が必要です。定員10人未満の場合に限り「3.3㎡×人数」への緩和がありますが、定員10人以上では33㎡未満は基準を満たしません。"});
+  if(ans(19)==="どちらもない")
+    reds.push({q:"Q19 入浴設備", reason:"宿泊施設には入浴設備が必要です。施設内にも近隣の公衆浴場等もない場合、そのままでは構造基準を満たしません。"});
+  if(ans(30)==="禁止されている")
+    reds.push({q:"Q30 管理規約", reason:"管理規約で宿泊事業が禁止されている共同住宅では、旅館業の営業はできません。規約の変更等がない限り転用は困難です。"});
+
+  // --- Yellow ---
+  if(ans(12)==="200㎡超")
+    yellows.push({q:"Q12 用途変更の規模", reason:"旅館業に使う部分が200㎡を超える場合、用途変更の建築確認申請が必要になります。"});
+  if(ans(14)==="する")
+    yellows.push({q:"Q14 3階以上の客室", reason:"3階以上の階を客室にする場合、耐火・避難などの基準が厳しくなります。建築士による確認と、場合によっては改修が必要です。"});
+  if(ans(18)==="設置は難しいが概ね10分で駆けつけ可能な体制とカメラ等での本人確認ができる")
+    yellows.push({q:"Q18 玄関帳場", reason:"玄関帳場は、定員や駆けつけ体制などの条件を満たせば設置不要となる取扱いがありますが、自治体の条例で異なる場合があります。所管の保健所との事前協議が必要です。"});
+  if(ans(18)==="どちらも難しい")
+    yellows.push({q:"Q18 玄関帳場", reason:"玄関帳場の設置も、概ね10分で駆けつけられる代替体制も難しい場合は、許可の大きな障害になります（赤に近い項目です）。設置場所や運営体制の見直しをご検討ください。"});
+  if(ans(22)==="付いていない")
+    yellows.push({q:"Q22 自動火災報知設備", reason:"旅館業では自動火災報知設備が面積にかかわらず必要です（消防法施行令第21条）。未設置の場合は設置工事で対応可能です。"});
+  var q23=ans(23);
+  if(q23==="一部のみ" || q23==="ない・わからない")
+    yellows.push({q:"Q23 誘導灯・消火器", reason:"誘導灯と消火器は消防法上の設置基準があります。不足分は設置工事で対応可能ですが、消防署との協議で必要数をご確認ください。"});
+  if(ans(24)==="30人以上")
+    yellows.push({q:"Q24 収容人員", reason:"収容人員が30人以上になると、防火管理者の選任や消防計画の届出が必要になります。"});
+  if(ans(6)==="ない・わからない")
+    yellows.push({q:"Q6 確認済証・検査済証", reason:"確認済証・検査済証がない場合、許可時に建築士の証明書などを求められることがあります。建築士による追加確認が必要です。"});
+  if(ans(29)==="賃貸（承諾はこれから）")
+    yellows.push({q:"Q29 貸主の承諾", reason:"賃貸物件では、旅館業への転用について貸主の承諾が必要です。申請前に書面で承諾を得てください。"});
+  if(ans(13)==="ある")
+    yellows.push({q:"Q13 増築・大規模改修", reason:"増築・大規模改修を伴う場合、建築確認申請が必要になることがあります。工事内容によって手続きが変わるため、事前に建築担当へご確認ください。"});
+  if(ans("14b")==="ある")
+    yellows.push({q:"Q14b 直通階段", reason:"直通階段が2つ以上必要になる場合があります。建物の構造により基準が変わるため個別確認が必要です。"});
+  if(ans("21b")==="使う・1m未満")
+    yellows.push({q:"Q21b 二段ベッド（階層式寝台）", reason:"階層式寝台の上下段の間隔はおおむね1m以上が基準です。1m未満の場合は、ベッドの入れ替えや配置の見直しが必要です。"});
+
+  var grade, msg, sub;
+  if(reds.length>=1){ grade="C"; msg="現状では難しい可能性が高いです"; sub="下記の重大な項目について、解消できるかどうかを先にご確認ください。"; }
+  else if(yellows.length>=1){ grade="B"; msg="条件付きで進められる可能性があります"; sub="下記の項目について、改修・協議・手続きで対応できるかをご確認ください。"; }
+  else { grade="A"; msg="転用に向けて進められる可能性が高いです"; sub="基礎的な要件では大きな障害は見当たりませんでした。次のステップとして、所管窓口との事前協議をおすすめします。"; }
+
+  var badge=document.getElementById('gradeBadge');
+  badge.textContent=grade; badge.className="grade-badge g"+grade;
+  document.getElementById('gradeMsg').textContent=msg;
+  document.getElementById('gradeSub').textContent=sub;
+
+  // Flags
+  var fa=document.getElementById('flagsArea'); fa.innerHTML="";
+  if(reds.length){
+    fa.innerHTML += '<h2 class="sec">重大な障害となりうる項目（'+reds.length+'件）</h2>';
+    reds.forEach(function(f){ fa.innerHTML += '<div class="flag red"><b>● '+esc(f.q)+'</b><p>'+esc(f.reason)+'</p></div>'; });
+  }
+  if(yellows.length){
+    fa.innerHTML += '<h2 class="sec">条件付きの項目 ― 改修や協議で対応可能（'+yellows.length+'件）</h2>';
+    yellows.forEach(function(f){ fa.innerHTML += '<div class="flag amber"><b>● '+esc(f.q)+'</b><p>'+esc(f.reason)+'</p></div>'; });
+  }
+  if(!reds.length && !yellows.length){
+    fa.innerHTML += '<div class="ok-box" style="margin-top:18px">今回のご回答では、重大な障害・条件付きの項目は検出されませんでした。ただし本診断は簡易チェックのため、実際の許可判断は図面確認と所管窓口との協議によります。</div>';
+  }
+
+  // Info notes (not graded)
+  var infos=[];
+  if(ans("15b")!==null)
+    infos.push({q:"Q15b 宿泊の形態（"+ans("15b")+"）", reason:"営業種別（簡易宿所に当たるか）は保健所への確認をおすすめします。宿泊の形態によって、適用される構造基準や営業種別の判断が変わる場合があります。"});
+  if(ans("26b")==="はい（住宅扱いだった）")
+    infos.push({q:"Q26b 民泊での住宅扱い", reason:"住宅扱いだった物件は、旅館業への転用で消防設備の負担が大きく増えることがあります。自動火災報知設備など、住宅では不要だった設備の設置が必要になるため、費用の見立ては早めに消防署へご相談ください。"});
+  var ia=document.getElementById('infoArea'); ia.innerHTML="";
+  if(infos.length){
+    ia.innerHTML += '<h2 class="sec">あわせてご確認ください</h2>';
+    infos.forEach(function(f){ ia.innerHTML += '<div class="flag info"><b>● '+esc(f.q)+'</b><p>'+esc(f.reason)+'</p></div>'; });
+  }
+
+  // Unknowns
+  var unknowns=[];
+  QUESTIONS.forEach(function(q){ if(isVisible(q) && isUnknown(q.id)) unknowns.push(q); });
+  var ul=document.getElementById('unknownList');
+  if(unknowns.length){
+    var html='<ul class="plain">';
+    unknowns.forEach(function(q){ html += '<li>Q'+q.id+'　'+esc(q.text)+'</li>'; });
+    html += '</ul>';
+    ul.innerHTML=html;
+  } else {
+    ul.innerHTML='<p class="small" style="margin:6px 0">「わからない」と回答した項目はありませんでした。</p>';
+  }
+  var ua=document.getElementById('unknownAlert');
+  if(unknowns.length>=5){
+    ua.innerHTML='<div class="note-box"><b>判定の精度が下がっています。</b><br>「わからない」が '+unknowns.length+' 項目あります。下記の「わからない項目の一覧」をご確認のうえ、わかる範囲で調べ直すと、より正確な見立てになります。</div>';
+  } else { ua.innerHTML=""; }
+}
+</script>
+</body>
+</html>

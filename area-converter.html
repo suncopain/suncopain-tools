@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>坪・㎡・畳 換算ツール | SunCopain合同会社</title>
+<style>
+  :root{
+    --navy:#17365d;
+    --navy-2:#1e4a7a;
+    --navy-light:#eaf0f7;
+    --bg:#f2f4f7;
+    --card:#ffffff;
+    --text:#1a2332;
+    --muted:#5b6b82;
+    --line:#d9e0ea;
+    --accent:#17365d;
+    --error:#b42318;
+    --error-bg:#fef3f2;
+    --ok-bg:#eef6ee;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1722;
+      --card:#1a2636;
+      --text:#eef2f7;
+      --muted:#a8b6c6;
+      --line:#2e3f56;
+      --navy-light:#22344e;
+      --error-bg:#3a1a18;
+    }
+  }
+  *{box-sizing:border-box}
+  html{ -webkit-text-size-adjust:100%; }
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
+  button,[role="button"],select,input{ min-height:44px; }
+  a{color:var(--navy-2)}
+  @media (prefers-color-scheme: dark){ a{color:#8ab4e8} }
+
+  .topbar{background:var(--navy);color:#fff;padding:14px 18px}
+  .topbar-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{font-size:13px;letter-spacing:.02em;font-weight:600}
+  .brand span{opacity:.85;font-weight:400}
+  .free-badge{font-size:12px;border:1px solid rgba(255,255,255,.45);padding:4px 10px;border-radius:999px;white-space:nowrap}
+
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+  h1{font-size:28px;line-height:1.25;margin:6px 0 8px;letter-spacing:-.01em;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ h1{color:#fff} }
+  .lead{color:var(--muted);font-size:15px;margin:0 0 18px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+  .card h2{font-size:18px;margin:0 0 6px;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .card h2{color:#fff} }
+  .card h3{font-size:15px;margin:18px 0 6px}
+  .small{font-size:13px;color:var(--muted)}
+  .label{font-size:13px;font-weight:700;letter-spacing:.02em;margin-bottom:8px;display:block}
+
+  /* tatami selector */
+  .tatami-options{display:flex;flex-wrap:wrap;gap:8px}
+  .tatami-options label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;min-height:48px}
+  .tatami-options label:has(input:checked){border-color:var(--navy);background:var(--navy-light);box-shadow:inset 0 0 0 1px var(--navy)}
+  .tatami-options input{width:20px;height:20px;min-height:20px;accent-color:var(--navy);flex-shrink:0;margin:0}
+  .pill{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.3}
+  .pill b{font-size:14px}
+  .pill span{font-size:12px;color:var(--muted)}
+  .tatami-options input:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
+
+  .fields{display:grid;gap:12px;margin-top:16px}
+  @media(min-width:560px){ .fields{grid-template-columns:1fr 1fr 1fr} }
+  .field{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .field:focus-within{border-color:var(--navy);background:var(--card)}
+  .field label{font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+  .field label em{font-style:normal;font-weight:400;color:var(--muted);font-size:12px}
+  .input-row{display:flex;align-items:baseline;gap:6px;margin-top:6px}
+  .input-row input{flex:1;min-width:0;width:100%;font-size:26px;font-weight:700;border:0;background:transparent;color:var(--text);outline:none;padding:4px 0}
+  .input-row input::placeholder{color:#9aa8bb;font-weight:400}
+  .unit{font-size:15px;font-weight:700;white-space:nowrap}
+  .field.invalid{border-color:var(--error);background:var(--error-bg)}
+  .error{display:none;margin-top:12px;background:var(--error-bg);color:var(--error);border:1px solid #f0c8c4;border-radius:10px;padding:10px 12px;font-size:14px}
+  .error.show{display:block}
+
+  .result-line{margin-top:14px;background:var(--navy);color:#fff;border-radius:12px;padding:14px 14px;font-size:15px;line-height:1.5}
+  .result-line strong{font-size:17px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:10px 14px;font-size:14px;cursor:pointer;min-height:44px}
+  .btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:8px 12px;font-size:13px;cursor:pointer;min-height:40px}
+  @media (prefers-color-scheme: dark){ .chip{background:var(--card);color:#cfe2ff} }
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  thead th{background:var(--navy);color:#fff;font-weight:700}
+  thead th:first-child{border-radius:10px 0 0 0}
+  thead th:last-child{border-radius:0 10px 0 0}
+  tbody tr:last-child td{border-bottom:0}
+  .table-wrap{overflow:hidden;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+  .formula{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+  .formula code{font-family:ui-monospace,Menlo,monospace;font-weight:700}
+  ul{padding-left:1.2em;margin:8px 0}
+  li{margin:4px 0}
+  .memo{background:#fff8e6;border:1px solid #e8d9a8;border-radius:16px;padding:18px;margin-bottom:16px}
+  @media (prefers-color-scheme: dark){ .memo{background:#2a2416;border-color:#5a4d22} }
+  .memo h2{color:#7a5a00}
+  @media (prefers-color-scheme: dark){ .memo h2{color:#ffd970} }
+  .memo-grid{display:grid;gap:10px;margin-top:10px}
+  @media(min-width:560px){ .memo-grid{grid-template-columns:1fr 1fr} }
+  .memo-box{background:rgba(255,255,255,.75);border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:12px}
+  @media (prefers-color-scheme: dark){ .memo-box{background:rgba(255,255,255,.06)} }
+  .memo-box b{font-size:20px}
+  .footer-card{background:var(--navy);color:#fff;border-radius:16px;padding:18px}
+  .footer-card h2{color:#fff;margin-top:0}
+  .footer-card a{color:#fff;text-decoration:underline}
+  .note{font-size:12px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">SunCopain合同会社 <span>｜ 無料ツール</span></div>
+    <div class="free-badge">登録不要・無料</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>坪・㎡・畳 換算ツール</h1>
+  <p class="lead">物件の広さを、坪・平米（㎡）・畳でその場で換算できます。どれか1つに入力すると、残りが自動で計算されます。</p>
+
+  <!-- Calculator -->
+  <section class="card" aria-labelledby="calc-title">
+    <h2 id="calc-title">換算計算機</h2>
+    <p class="small" style="margin-top:0">畳の大きさは基準を選べます。不動産の表示では「1畳＝1.62㎡」が標準です。</p>
+
+    <span class="label" id="tatami-label">畳の基準を選ぶ</span>
+    <div class="tatami-options" role="radiogroup" aria-labelledby="tatami-label" id="tatamiGroup">
+      <label><input type="radio" name="tatami" value="1.62" checked><span class="pill"><b>不動産表示</b><span>1畳 ＝ 1.62㎡</span></span></label>
+      <label><input type="radio" name="tatami" value="1.82"><span class="pill"><b>京間</b><span>1畳 ＝ 1.82㎡</span></span></label>
+      <label><input type="radio" name="tatami" value="1.65"><span class="pill"><b>中京間</b><span>1畳 ＝ 1.65㎡</span></span></label>
+      <label><input type="radio" name="tatami" value="1.54"><span class="pill"><b>江戸間</b><span>1畳 ＝ 1.54㎡</span></span></label>
+      <label><input type="radio" name="tatami" value="1.44"><span class="pill"><b>団地間</b><span>1畳 ＝ 1.44㎡</span></span></label>
+    </div>
+
+    <div class="fields">
+      <div class="field" id="field-tsubo">
+        <label for="inTsubo">坪 <em>つぼ</em></label>
+        <div class="input-row"><input id="inTsubo" inputmode="decimal" autocomplete="off" placeholder="例：10"><span class="unit">坪</span></div>
+      </div>
+      <div class="field" id="field-m2">
+        <label for="inM2">平米 <em>へいべい</em></label>
+        <div class="input-row"><input id="inM2" inputmode="decimal" autocomplete="off" placeholder="例：33.06"><span class="unit">㎡</span></div>
+      </div>
+      <div class="field" id="field-tatami">
+        <label for="inTatami">畳 <em>じょう</em></label>
+        <div class="input-row"><input id="inTatami" inputmode="decimal" autocomplete="off" placeholder="例：20.41"><span class="unit">畳</span></div>
+      </div>
+    </div>
+
+    <div class="error" id="errorBox" role="alert"></div>
+
+    <div class="result-line" id="resultLine">数値を入力すると、ここに換算結果が表示されます。</div>
+
+    <div class="small" style="margin-top:12px;font-weight:700;color:var(--text)">よく使う広さから入力</div>
+    <div class="chips">
+      <button class="chip" data-preset-m2="33">33㎡（簡易宿所の目安）</button>
+      <button class="chip" data-preset-tsubo="10">10坪</button>
+      <button class="chip" data-preset-tsubo="20">20坪</button>
+      <button class="chip" data-preset-m2="50">50㎡</button>
+      <button class="chip" data-preset-m2="66.12">約20坪（66.12㎡）</button>
+      <button class="chip" data-preset-m2="100">100㎡</button>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="clearBtn" type="button">入力をクリア</button>
+    </div>
+    <p class="note">※ 入力した数値は保存されません。このページを閉じると消えます。</p>
+  </section>
+
+  <!-- Quick table -->
+  <section class="card" aria-labelledby="table-title">
+    <h2 id="table-title">早見表（坪から換算）</h2>
+    <p class="small" style="margin-top:0">畳数は不動産表示の基準（1畳＝1.62㎡）で計算しています。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>坪</th><th>㎡（平米）</th><th>畳（1.62㎡基準）</th></tr></thead>
+        <tbody id="quickBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- How to calculate -->
+  <section class="card" aria-labelledby="how-title">
+    <h2 id="how-title">計算方法</h2>
+    <div class="formula">
+      <div><code>1坪 ＝ 3.30579㎡</code></div>
+      <div style="margin-top:6px">坪 → ㎡：坪数 × 3.30579<br>㎡ → 坪：㎡ ÷ 3.30579<br>㎡ → 畳：㎡ ÷ 1畳の㎡数　／　畳 → ㎡：畳数 × 1畳の㎡数</div>
+    </div>
+
+    <h3>畳の大きさは地域で違います</h3>
+    <p class="small">同じ「6畳」でも、畳の規格によって実際の広さが変わります。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>種類</th><th>1畳の目安</th><th>主な地域・用途</th></tr></thead>
+        <tbody>
+          <tr><td style="text-align:left"><b>京間</b></td><td>1.82㎡</td><td style="text-align:left">関西など</td></tr>
+          <tr><td style="text-align:left"><b>中京間</b></td><td>1.65㎡</td><td style="text-align:left">中京・東北の一部など</td></tr>
+          <tr><td style="text-align:left"><b>不動産表示</b></td><td>1.62㎡</td><td style="text-align:left">広告表示の基準</td></tr>
+          <tr><td style="text-align:left"><b>江戸間</b></td><td>1.54㎡</td><td style="text-align:left">関東など</td></tr>
+          <tr><td style="text-align:left"><b>団地間</b></td><td>1.44㎡</td><td style="text-align:left">アパート・団地など</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>不動産広告では、<b>1畳＝1.62㎡以上</b>で表示することがルールとされています。そのため、物件情報の「畳数」はこの基準で換算すると比較しやすくなります。実際の畳のサイズは物件ごとに異なる場合があるため、内見時に確認することをおすすめします。</p>
+  </section>
+
+  <!-- Memo for lodging operators -->
+  <section class="memo" aria-labelledby="memo-title">
+    <h2 id="memo-title" style="margin:0;font-size:18px">宿泊事業者向けメモ</h2>
+    <p style="margin:6px 0 0;font-size:14px">簡易宿所などを検討する際の、面積の目安です。最終的な要件は管轄の保健所等でご確認ください。</p>
+    <div class="memo-grid">
+      <div class="memo-box">
+        <div class="small">客室延床面積の基準の目安</div>
+        <div><b>33㎡</b> ＝ 約10坪 ＝ 約20.4畳</div>
+        <div class="small">※ 畳は1.62㎡基準。33 ÷ 3.30579 ＝ 9.98坪</div>
+      </div>
+      <div class="memo-box">
+        <div class="small">定員が10人未満の場合の目安</div>
+        <div><b>1人あたり 3.3㎡</b></div>
+        <div class="small">例：5人なら 16.5㎡ ＝ 約5坪 ＝ 約10.2畳<br>例：8人なら 26.4㎡ ＝ 約8坪</div>
+      </div>
+    </div>
+    <p class="small" style="margin-top:12px">このツールで広さを確認したら、面積以外の要件（用途地域、接道、消防設備など）もあわせてチェックしてみてください。</p>
+  </section>
+
+  <!-- Guide to self-check -->
+  <section class="footer-card">
+    <h2 style="font-size:18px">民泊から旅館業への転用をお考えの方へ</h2>
+    <p style="font-size:14px;margin:6px 0">SunCopainでは「民泊 → 旅館業 転用セルフチェック」もご用意しています。面積だけでなく、立地や設備の要件をまとめて確認できる無料の簡易診断です。あわせてご活用ください。</p>
+    <p style="font-size:14px;margin:10px 0 0">物件の広さや転用の可否で迷ったときは、お気軽にご相談ください。<br>相談先：<a href="mailto:info@suncopain.com">info@suncopain.com</a>（SunCopain合同会社）</p>
+  </section>
+
+  <p class="note" style="text-align:center;margin-top:16px">本ツールの換算結果は目安です。契約や申請の際は、登記簿や図面の数値をご確認ください。</p>
+</main>
+
+<script>
+(function(){
+  var TSUBO_M2 = 3.30579;
+  var inTsubo = document.getElementById('inTsubo');
+  var inM2 = document.getElementById('inM2');
+  var inTatami = document.getElementById('inTatami');
+  var errorBox = document.getElementById('errorBox');
+  var resultLine = document.getElementById('resultLine');
+  var lastSource = 'm2'; // 'tsubo' | 'm2' | 'tatami'
+  var lastM2 = null;
+
+  function tatamiSize(){
+    var checked = document.querySelector('input[name="tatami"]:checked');
+    return checked ? parseFloat(checked.value) : 1.62;
+  }
+  function tatamiLabel(){
+    var checked = document.querySelector('input[name="tatami"]:checked');
+    if(!checked) return '1.62㎡基準';
+    var pill = checked.parentElement.querySelector('.pill b');
+    return (pill ? pill.textContent : '') + ' ' + checked.value + '㎡基準';
+  }
+  function fmt(n){ return (Math.round(n*100)/100).toFixed(2); }
+  function parseVal(str){
+    if(str === null || str === undefined) return {empty:true};
+    var s = String(str).trim().replace(/,/g,'').replace(/，/g,'');
+    if(s==='') return {empty:true};
+    // 全角数字を半角へ
+    s = s.replace(/[０-９．]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); });
+    var n = Number(s);
+    if(isNaN(n)) return {error:'数値で入力してください。文字や記号は使えません。'};
+    if(n < 0) return {error:'マイナスの数値は入力できません。0以上の数値を入力してください。'};
+    if(!isFinite(n)) return {error:'数値が大きすぎます。入力を見直してください。'};
+    return {value:n};
+  }
+  function setError(msg, fieldId){
+    if(msg){
+      errorBox.textContent = msg;
+      errorBox.classList.add('show');
+    } else {
+      errorBox.textContent = '';
+      errorBox.classList.remove('show');
+    }
+    ['field-tsubo','field-m2','field-tatami'].forEach(function(id){
+      document.getElementById(id).classList.toggle('invalid', !!msg && id===fieldId);
+    });
+  }
+  function renderFromM2(m2, source){
+    lastM2 = m2;
+    var tsubo = m2 / TSUBO_M2;
+    var tatami = m2 / tatamiSize();
+    if(source !== 'tsubo') inTsubo.value = fmt(tsubo);
+    if(source !== 'm2') inM2.value = fmt(m2);
+    if(source !== 'tatami') inTatami.value = fmt(tatami);
+    resultLine.innerHTML = '<strong>' + fmt(m2) + '㎡</strong> は 約 <strong>' + fmt(tsubo) + '坪</strong> ／ 約 <strong>' + fmt(tatami) + '畳</strong> です。<br><span style="font-size:13px;opacity:.9">畳は ' + tatamiLabel() + ' で計算しています。</span>';
+  }
+  function clearAll(){
+    inTsubo.value=''; inM2.value=''; inTatami.value=''; lastM2=null;
+    setError('');
+    resultLine.textContent = '数値を入力すると、ここに換算結果が表示されます。';
+  }
+  function handle(source, el, fieldId){
+    lastSource = source;
+    var p = parseVal(el.value);
+    if(p.empty){ 
+      // 入力欄を空にしたら他もクリア（ただし編集中の欄は触らない）
+      inTsubo.value = source==='tsubo' ? el.value : '';
+      inM2.value = source==='m2' ? el.value : '';
+      inTatami.value = source==='tatami' ? el.value : '';
+      lastM2=null; setError('');
+      resultLine.textContent = '数値を入力すると、ここに換算結果が表示されます。';
+      return;
+    }
+    if(p.error){ setError(p.error, fieldId); return; }
+    setError('');
+    var m2;
+    if(source==='tsubo') m2 = p.value * TSUBO_M2;
+    else if(source==='m2') m2 = p.value;
+    else m2 = p.value * tatamiSize();
+    renderFromM2(m2, source);
+  }
+
+  inTsubo.addEventListener('input', function(){ handle('tsubo', inTsubo, 'field-tsubo'); });
+  inM2.addEventListener('input', function(){ handle('m2', inM2, 'field-m2'); });
+  inTatami.addEventListener('input', function(){ handle('tatami', inTatami, 'field-tatami'); });
+
+  document.getElementById('tatamiGroup').addEventListener('change', function(){
+    // 畳基準が変わったら、現在の㎡を基準に再計算する
+    if(lastM2 !== null && isFinite(lastM2)){
+      renderFromM2(lastM2, null);
+      // 元の入力欄の表示は㎡基準で維持されるため、編集中だった欄も含め全て更新済み
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', clearAll);
+
+  document.querySelectorAll('[data-preset-m2],[data-preset-tsubo]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      setError('');
+      var m2;
+      if(btn.hasAttribute('data-preset-m2')) m2 = parseFloat(btn.getAttribute('data-preset-m2'));
+      else m2 = parseFloat(btn.getAttribute('data-preset-tsubo')) * TSUBO_M2;
+      lastSource='m2';
+      renderFromM2(m2, null);
+      inM2.value = fmt(m2);
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+
+  // Quick table
+  var rows = [1,3,5,10,15,20,25,30,40,50,100];
+  var tbody = document.getElementById('quickBody');
+  rows.forEach(function(t){
+    var m2 = t * TSUBO_M2;
+    var tatami = m2 / 1.62;
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td><b>' + t + '坪</b></td><td>' + fmt(m2) + '㎡</td><td>' + fmt(tatami) + '畳</td>';
+    tbody.appendChild(tr);
+  });
+})();
+</script>
+</body>
+</html>
